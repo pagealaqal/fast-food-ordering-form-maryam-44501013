@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطعم لقمة سريعة | Fast Food Ordering Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">🍔</div>
+      <div>
+        <p class="eyebrow">مطعم لقمة سريعة</p>
+        <h1>Fast Food Ordering Form</h1>
+        <p class="hero-text">كوّن طلبك المفضل واستلمه بالطريقة التي تناسبك.</p>
+      </div>
+    </header>
+
+    <section class="student-card" aria-label="بيانات الطالبة">
+      <span><strong>اسم الطالبة:</strong> مريم دايخ الشلوي</span>
+      <span><strong>الرقم الجامعي:</strong> 44501013</span>
+    </section>
+
+    <form id="orderForm" class="order-form">
+      <fieldset>
+        <legend>بيانات العميل</legend>
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="customerName">اسم العميل <span>*</span></label>
+            <input type="text" id="customerName" name="customerName" placeholder="أدخل اسمك" required>
+          </div>
+          <div class="field">
+            <label for="phone">رقم الهاتف <span>*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>اختيار الوجبة</legend>
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="meal">اختر وجبتك <span>*</span></label>
+            <select id="meal" name="meal" required>
+              <option value="" selected disabled>-- اختر الوجبة --</option>
+              <option value="burger">برجر كلاسيك - 25 ريال</option>
+              <option value="pizza">بيتزا خضار - 30 ريال</option>
+              <option value="chicken">وجبة دجاج مقرمش - 28 ريال</option>
+              <option value="sandwich">ساندويتش شاورما - 22 ريال</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quantity">الكمية <span>*</span></label>
+            <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>المشروبات</legend>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="radio" name="drink" value="cola" required><span>كولا</span></label>
+          <label class="choice-card"><input type="radio" name="drink" value="juice"><span>عصير برتقال</span></label>
+          <label class="choice-card"><input type="radio" name="drink" value="water"><span>ماء</span></label>
+          <label class="choice-card"><input type="radio" name="drink" value="none"><span>بدون مشروب</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>الإضافات</legend>
+        <div class="choice-grid">
+          <label class="choice-card"><input type="checkbox" name="extras" value="cheese"><span>Extra Cheese</span></label>
+          <label class="choice-card"><input type="checkbox" name="extras" value="sauce"><span>Extra Sauce</span></label>
+          <label class="choice-card"><input type="checkbox" name="extras" value="fries"><span>French Fries</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>طريقة الاستلام</legend>
+        <div class="choice-grid pickup-grid">
+          <label class="choice-card"><input type="radio" name="pickup" value="delivery" required><span>Delivery - توصيل</span></label>
+          <label class="choice-card"><input type="radio" name="pickup" value="takeaway"><span>Take Away - سفري</span></label>
+          <label class="choice-card"><input type="radio" name="pickup" value="dinein"><span>Dine In - داخل المطعم</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>ملاحظات إضافية</legend>
+        <div class="field">
+          <label for="notes">اكتب أي ملاحظات أو طلبات خاصة</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="مثال: بدون بصل، الصوص على الجانب..."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-button">إرسال الطلب</button>
+        <button type="reset" class="reset-button">إعادة تعيين</button>
+      </div>
+      <p id="successMessage" class="success-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>COMP101 · مشروع نموذج طلب وجبات سريعة</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const customerName = document.getElementById('customerName').value.trim();
+      successMessage.textContent = `شكرًا ${customerName}، تم استلام طلبك بنجاح!`;
+      successMessage.classList.add('visible');
+    });
+
+    form.addEventListener('reset', function () {
+      successMessage.textContent = '';
+      successMessage.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
